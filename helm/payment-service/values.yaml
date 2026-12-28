@@ -1,0 +1,18 @@
+image:
+  repository: 071138597726.dkr.ecr.us-east-1.amazonaws.com/shopsphere-payment-service
+  tag: "1.0.0"
+replicaCount: 2
+service:
+  port: 8005
+containerPort: 8005
+projectName: shopsphere
+environment: dev
+secretStore: shopsphere
+migration:
+  enabled: true
+  command:
+    - java
+    - -jar
+    - /app/app.jar
+    - --shopsphere.migrate-only=true
+awsRegion: us-east-1

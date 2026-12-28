@@ -1,0 +1,24 @@
+server:
+  port: ${SERVER_PORT:8005}
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:payments}
+    username: ${DB_USER:shopsphere}
+    password: ${DB_PASSWORD:shopsphere}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+shopsphere:
+  kafka:
+    enabled: ${KAFKA_ENABLED:false}
+    bootstrap: ${KAFKA_BOOTSTRAP:localhost:9098}
+    registry: ${GLUE_REGISTRY:dev-shopsphere}
+    region: ${AWS_REGION:us-east-1}
+    topic: shopsphere.payments
+
+logging:
+  pattern:
+    level: "trace_id=%mdc{trace_id} span_id=%mdc{span_id} %5p"
